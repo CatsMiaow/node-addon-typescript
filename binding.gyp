@@ -3,10 +3,13 @@
 {
   "targets": [{
     "target_name": "demo",
-    "sources": [ "./cpp/hello.cc" ]
+    "defines": [ "NODE_ADDON_API_DISABLE_CPP_EXCEPTIONS" ],
+    "sources": [ "./cpp/hello.cc" ],
+    "include_dirs": ["<!@(node -p \"require('node-addon-api').include\")"],
+    "dependencies": ["<!(node -p \"require('node-addon-api').gyp\")"]
   }, {
     "target_name": "addon",
-    "defines": [ "NAPI_CPP_EXCEPTIONS" ], #NAPI_DISABLE_CPP_EXCEPTIONS
+    "defines": [ "NODE_ADDON_API_CPP_EXCEPTIONS" ], #NODE_ADDON_API_DISABLE_CPP_EXCEPTIONS
     "cflags!": [ "-fno-exceptions" ],
     "cflags_cc!": [ "-fno-exceptions" ],
     "xcode_settings": {

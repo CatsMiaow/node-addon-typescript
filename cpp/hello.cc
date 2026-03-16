@@ -2,30 +2,17 @@
  * https://nodejs.org/api/addons.html
  * https://github.com/nodejs/node-addon-examples
  */
+#include <napi.h>
 
-// hello.cc
-#include <node.h>
-
-namespace demo {
-
-using v8::FunctionCallbackInfo;
-using v8::Isolate;
-using v8::Local;
-using v8::NewStringType;
-using v8::Object;
-using v8::String;
-using v8::Value;
-
-void Method(const FunctionCallbackInfo<Value>& args) {
-  Isolate* isolate = args.GetIsolate();
-  args.GetReturnValue().Set(String::NewFromUtf8(
-      isolate, "world", NewStringType::kNormal).ToLocalChecked());
+Napi::String Method(const Napi::CallbackInfo& info) {
+  Napi::Env env = info.Env();
+  return Napi::String::New(env, "world");
 }
 
-void Initialize(Local<Object> exports) {
-  NODE_SET_METHOD(exports, "hello", Method);
+Napi::Object Init(Napi::Env env, Napi::Object exports) {
+  exports.Set(Napi::String::New(env, "hello"),
+              Napi::Function::New(env, Method));
+  return exports;
 }
 
-NODE_MODULE(NODE_GYP_MODULE_NAME, Initialize)
-
-}  // namespace demo
+NODE_API_MODULE(NODE_GYP_MODULE_NAME, Init)

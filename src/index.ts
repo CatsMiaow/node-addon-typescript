@@ -1,16 +1,21 @@
-import { performance } from 'perf_hooks';
+import { createRequire } from 'node:module';
 
-import { getWasmModule } from './assembly';
-import { calc as cpp, test } from '../addons/addon';
-//= import { calc, test } from '../addons';
-import * as demo from '../addons/demo';
+import { getWasmModule } from './assembly.js';
 
-console.log('demo', demo);
-console.log('demo.hello', demo.hello()); // world
+import type * as AddonType from '../addons/addon.js';
+import type * as DemoType from '../addons/demo.js';
+import { logger } from './logger.js';
 
-// console.log('addon', addon);
-console.log('test.hello', test.hello()); // world
-console.log('test.foo', test.foo()); // bar
+const require = createRequire(import.meta.url);
+const { calc: cpp, test } = require('../addons/addon.node') as typeof AddonType;
+const demo = require('../addons/demo.node') as typeof DemoType;
+
+logger.log('demo', demo);
+logger.log('demo.hello', demo.hello()); // world
+
+// logger.log('addon', addon);
+logger.log('test.hello', test.hello()); // world
+logger.log('test.foo', test.foo()); // bar
 
 (async (): Promise<void> => {
 try {
@@ -21,9 +26,9 @@ try {
   let count: number = 0;
   let result: number;
 
-  console.log(`> ${size.toLocaleString()} loop: NodeCase(N) vs. CppCase(C) vs. AssemblyCase(A)`);
+  logger.log(`> ${size.toLocaleString()} loop: NodeCase(N) vs. CppCase(C) vs. AssemblyCase(A)`);
 
-  // #region case1
+  // #region case1 - performance.now()
   for (let i = 1; i <= 10; i += 1) {
     count = 0;
     now = performance.now();
@@ -46,11 +51,11 @@ try {
       throw new Error(`InvalidAssembly: ${result}`);
     }
 
-    console.log(`> case1-${i}: N ${node1}ms / C ${cpp1}ms / A ${as1}ms`);
+    logger.log(`> case1-${i}: N ${node1}ms / C ${cpp1}ms / A ${as1}ms`);
   }
   // #endregion case1
 
-  // #region case2
+  // #region case2 - Date.now()
   for (let i = 1; i <= 10; i += 1) {
     count = 0;
     now = Date.now();
@@ -73,12 +78,12 @@ try {
       throw new Error(`InvalidAssembly: ${result}`);
     }
 
-    console.log(`> case2-${i}: N ${node2}ms / C ${cpp2}ms / A ${as2}ms`);
+    logger.log(`> case2-${i}: N ${node2}ms / C ${cpp2}ms / A ${as2}ms`);
   }
   // #endregion case2
 
-  console.log(`> ${count.toLocaleString()} loop: End.`);
+  logger.log(`> ${count.toLocaleString()} loop: End.`);
 } catch (err) {
-  console.error(err);
+  logger.error(err);
 }
 })();

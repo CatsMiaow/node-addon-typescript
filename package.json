@@ -2,9 +2,10 @@
   "name": "node-addon-typescript",
   "version": "0.1.0",
   "description": "Node.js C++ Addons TypeScript Example",
+  "type": "module",
   "main": "index.js",
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -17,15 +18,16 @@
     "start": "tsx src/index"
   },
   "dependencies": {
-    "node-addon-api": "^8.0.0"
+    "node-addon-api": "^8.6.0"
   },
   "devDependencies": {
-    "@types/node": "^20.11.25",
-    "assemblyscript": "^0.27.24",
-    "del-cli": "^5.1.0",
-    "node-gyp": "^10.0.1",
-    "tsx": "^4.7.1",
-    "typescript": "^5.4.2"
+    "@types/node": "^24.12.0",
+    "assemblyscript": "^0.28.10",
+    "consola": "^3.4.2",
+    "del-cli": "^7.0.0",
+    "node-gyp": "^12.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
   },
   "repository": {
     "type": "git",

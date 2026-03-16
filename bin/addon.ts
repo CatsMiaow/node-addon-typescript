@@ -1,9 +1,9 @@
-import * as fs from 'fs';
-import * as path from 'path';
+import { copyFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 ['demo', 'addon'].forEach((name: string) => {
-  const src = path.join(__dirname, `../build/Release/${name}.node`);
-  const dest = path.join(__dirname, `../addons/${name}.node`);
+  const src = join(import.meta.dirname, `../build/Release/${name}.node`);
+  const dest = join(import.meta.dirname, `../addons/${name}.node`);
 
-  fs.copyFileSync(src, dest);
+  copyFileSync(src, dest);
 });
