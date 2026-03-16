@@ -1,9 +1,18 @@
-import { copyFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { renameSync } from 'node:fs';
 import { join } from 'node:path';
 
-['demo', 'addon'].forEach((name: string) => {
-  const src = join(import.meta.dirname, `../build/Release/${name}.node`);
-  const dest = join(import.meta.dirname, `../addons/${name}.node`);
+const root = join(import.meta.dirname, '..');
+const addons = join(root, 'addons');
 
-  copyFileSync(src, dest);
-});
+function build(manifest: string, output: string, dts: string): void {
+  execFileSync('napi', ['build', '--manifest-path', manifest, '--release', '--no-js', '--dts', dts, '-o', addons], {
+    stdio: 'inherit',
+    cwd: root,
+  });
+  renameSync(join(addons, 'index.node'), join(addons, output));
+}
+
+for (const name of ['addon', 'demo']) {
+  build(join(root, `rust/${name}/Cargo.toml`), `${name}.node`, `${name}.d.ts`);
+}

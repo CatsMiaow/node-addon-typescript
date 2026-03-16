@@ -1,31 +1,26 @@
 {
   "name": "node-addon-typescript",
   "version": "0.1.0",
-  "description": "Node.js C++ Addons TypeScript Example",
+  "description": "Node.js WebAssembly/Rust Addons TypeScript Example",
   "type": "module",
   "main": "index.js",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "build": "del-cli dist && tsc -b",
-    "addon:init": "node-gyp configure",
-    "addon:build": "node-gyp build && tsx bin/addon.ts",
+    "addon:build": "tsx bin/addon.ts",
     "asbuild:untouched": "asc assembly/index.ts --target debug",
     "asbuild:optimized": "asc assembly/index.ts --target release",
     "asbuild": "npm run asbuild:untouched && npm run asbuild:optimized && tsx bin/wasm.ts",
     "start": "tsx src/index"
   },
-  "dependencies": {
-    "node-addon-api": "^8.6.0"
-  },
   "devDependencies": {
+    "@napi-rs/cli": "^3.5.1",
     "@types/node": "^24.12.0",
     "assemblyscript": "^0.28.10",
     "consola": "^3.4.2",
     "del-cli": "^7.0.0",
-    "node-gyp": "^12.2.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   },

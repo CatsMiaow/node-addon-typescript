@@ -1,8 +1,9 @@
-.vscode
-.history
 .DS_Store
+.vscode
 build
 dist
+rust/target
+rust/Cargo.lock
 
 
 # Logs

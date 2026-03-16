@@ -1,0 +1,15 @@
+[workspace]
+members = ["addon", "demo"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+
+[workspace.dependencies]
+napi = { version = "3", default-features = false }
+napi-derive = "3"
+napi-build = "2"
+
+[profile.release]
+lto = true
+strip = "symbols"
